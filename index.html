@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA FASHION - Thời Trang Hiện Đại & Tối Giản</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            500: '#64748b',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        accent: {
+                            500: '#e11d48', // Rose 600
+                            600: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-gray-900 selection:text-white">
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Thanh điều hướng (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Nút Menu Mobile -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-gray-900 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-gray-900 text-white rounded-lg flex items-center justify-center text-lg">A</span>
+                        AURA
+                    </a>
+                </div>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#products" onclick="filterCategory('all')" class="text-sm font-medium text-gray-900 hover:text-accent-500 transition-colors">Tất cả</a>
+                    <a href="#products" onclick="filterCategory('nam')" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Thời trang Nam</a>
+                    <a href="#products" onclick="filterCategory('nu')" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Thời trang Nữ</a>
+                    <a href="#products" onclick="filterCategory('phukien')" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Phụ kiện</a>
+                </nav>
+
+                <!-- Công cụ bên phải (Tìm kiếm & Giỏ hàng) -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Ô tìm kiếm Desktop -->
+                    <div class="hidden sm:flex items-center bg-gray-100 rounded-full px-3 py-1.5 border border-transparent focus-within:border-gray-300 focus-within:bg-white transition-all">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                        <input type="text" id="search-input" placeholder="Tìm sản phẩm..." class="bg-transparent border-none focus:outline-none text-sm ml-2 w-36 lg:w-48 text-gray-800 placeholder-gray-400">
+                    </div>
+
+                    <!-- Nút Giỏ hàng -->
+                    <button id="cart-btn" class="relative p-2.5 rounded-full text-gray-700 hover:bg-gray-100 transition-colors">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 bg-accent-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-3">
+            <div class="flex items-center bg-gray-100 rounded-xl px-3 py-2">
+                <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                <input type="text" id="mobile-search-input" placeholder="Tìm kiếm quần áo..." class="bg-transparent border-none focus:outline-none text-sm ml-2 w-full">
+            </div>
+            <div class="flex flex-col space-y-2 pt-2">
+                <a href="#products" onclick="filterCategory('all'); toggleMobileMenu()" class="px-3 py-2 rounded-lg text-base font-medium text-gray-900 hover:bg-gray-100">Tất cả sản phẩm</a>
+                <a href="#products" onclick="filterCategory('nam'); toggleMobileMenu()" class="px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Thời trang Nam</a>
+                <a href="#products" onclick="filterCategory('nu'); toggleMobileMenu()" class="px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Thời trang Nữ</a>
+                <a href="#products" onclick="filterCategory('phukien'); toggleMobileMenu()" class="px-3 py-2 rounded-lg text-base font-medium text-gray-600 hover:bg-gray-100">Phụ kiện</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Chính (Hero Section) -->
+    <section class="relative bg-gray-900 text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x800/1e293b/ffffff?text=AURA+COLLECTION'" 
+                 alt="Hero Fashion" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/70 to-transparent"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
+            <div class="max-w-xl space-y-6">
+                <span class="inline-block py-1 px-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-semibold tracking-wider uppercase">
+                    Bộ Sưu Tập Thu Đông 2026
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight">
+                    Định Hình Phong Cách Tối Giản
+                </h1>
+                <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+                    Khám phá những thiết kế tinh tế với chất liệu cao cấp, mang lại sự thoải mái tuyệt đối và vẻ ngoài thanh lịch cho mọi khoảnh khắc.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4">
+                    <a href="#products" class="px-8 py-3.5 rounded-full bg-white text-gray-900 font-semibold text-sm hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl">
+                        Mua Sắm Ngay
+                    </a>
+                    <a href="#features" class="px-8 py-3.5 rounded-full bg-transparent border border-white/40 text-white font-semibold text-sm hover:bg-white/10 transition-all">
+                        Tìm Hiểu Thêm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chính sách & Cam kết (Features) -->
+    <section id="features" class="bg-white border-b border-gray-100 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50">
+                    <div class="p-3 bg-gray-900 text-white rounded-xl">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-gray-900">Miễn phí vận chuyển</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Cho đơn hàng từ 500.000đ</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50">
+                    <div class="p-3 bg-gray-900 text-white rounded-xl">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-gray-900">Đổi trả 30 ngày</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Hỗ trợ đổi size tận nhà</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50">
+                    <div class="p-3 bg-gray-900 text-white rounded-xl">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-gray-900">Chất liệu cao cấp</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">100% Cotton & Linen tự nhiên</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50">
+                    <div class="p-3 bg-gray-900 text-white rounded-xl">
+                        <i data-lucide="headphones" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-gray-900">Hỗ trợ 24/7</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Tư vấn phối đồ miễn phí</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Khu vực Sản phẩm chính -->
+    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Tiêu đề & Bộ lọc -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Sản Phẩm Nổi Bật</h2>
+                <p class="text-sm text-gray-500 mt-1">Cập nhật xu hướng mới nhất dành riêng cho bạn</p>
+            </div>
+
+            <!-- Các nút lọc danh mục -->
+            <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                <button onclick="filterCategory('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-gray-900 text-white transition-all">
+                    Tất cả
+                </button>
+                <button onclick="filterCategory('nam')" data-cat="nam" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border border-gray-200 hover:bg-gray-100 transition-all">
+                    Đồ Nam
+                </button>
+                <button onclick="filterCategory('nu')" data-cat="nu" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border border-gray-200 hover:bg-gray-100 transition-all">
+                    Đồ Nữ
+                </button>
+                <button onclick="filterCategory('phukien')" data-cat="phukien" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border border-gray-200 hover:bg-gray-100 transition-all">
+                    Phụ kiện
+                </button>
+            </div>
+        </div>
+
+        <!-- Lưới sản phẩm (Product Grid) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Sản phẩm sẽ được render bằng JavaScript -->
+        </div>
+
+        <!-- Thông báo khi không tìm thấy sản phẩm -->
+        <div id="empty-state" class="hidden text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 text-gray-400 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900">Không tìm thấy sản phẩm</h3>
+            <p class="text-sm text-gray-500 mt-1">Thử tìm kiếm với từ khóa khác hoặc chọn danh mục khác.</p>
+            <button onclick="resetFilters()" class="mt-4 px-6 py-2 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-800">
+                Xem tất cả sản phẩm
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <div class="space-y-4">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-white flex items-center gap-2">
+                        <span class="w-8 h-8 bg-white text-gray-900 rounded-lg flex items-center justify-center text-lg">A</span>
+                        AURA
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Thương hiệu thời trang tối giản hiện đại. Chúng tôi mang đến những sản phẩm chất lượng vượt trội với mức giá hợp lý nhất.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Mua Sắm</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#products" onclick="filterCategory('nam')" class="hover:text-white transition-colors">Thời trang Nam</a></li>
+                        <li><a href="#products" onclick="filterCategory('nu')" class="hover:text-white transition-colors">Thời trang Nữ</a></li>
+                        <li><a href="#products" onclick="filterCategory('phukien')" class="hover:text-white transition-colors">Phụ kiện</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Bộ sưu tập mới</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Hỗ Trợ Khách Hàng</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="size.html" class="hover:text-white transition-colors">Hướng dẫn chọn size</a></li>
+                        <li><a href="doitra.html" class="hover:text-white transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="baomat.html" class="hover:text-white transition-colors">Chính sách bảo mật</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Liên hệ với chúng tôi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Đăng Ký Nhận Tin</h4>
+                    <p class="text-sm text-gray-400 mb-4">Nhận thông tin ưu đãi và bộ sưu tập mới nhất giảm ngay 10% cho đơn đầu tiên.</p>
+                    <form onsubmit="handleSubscribe(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Email của bạn..." class="bg-gray-800 text-white text-sm rounded-xl px-4 py-2.5 w-full focus:outline-none focus:ring-2 focus:ring-white/20">
+                        <button type="submit" class="bg-white text-gray-900 font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-gray-200 transition-colors">
+                            Gửi
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 AURA FASHION. Bảo lưu mọi quyền.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <span>Thanh toán an toàn qua:</span>
+                    <span class="text-gray-300 font-medium">VISA / Mastercard / MoMo / COD</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Chi Tiết Sản Phẩm (Quick View) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Nền mờ -->
+            <div onclick="closeProductModal()" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Nội dung Modal -->
+            <div class="relative inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Ảnh sản phẩm -->
+                    <div class="bg-gray-100 aspect-square md:aspect-auto">
+                        <img id="modal-img" src="" alt="Product Image" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Thông tin sản phẩm -->
+                    <div class="p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span id="modal-category" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh mục</span>
+                            <h3 id="modal-title" class="text-2xl font-bold text-gray-900 mt-1">Tên sản phẩm</h3>
+                            <p id="modal-price" class="text-xl font-bold text-accent-500 mt-2">0đ</p>
+                            <p id="modal-desc" class="text-sm text-gray-600 mt-4 leading-relaxed">Mô tả sản phẩm...</p>
+
+                            <!-- Chọn Size -->
+                            <div class="mt-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium text-gray-900">Kích thước (Size)</span>
+                                </div>
+                                <div id="modal-sizes" class="flex gap-2">
+                                    <!-- Các nút size render bằng JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-gray-100">
+                            <button id="modal-add-btn" class="w-full py-3.5 px-6 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-all flex items-center justify-center gap-2 shadow-lg">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                Thêm Vào Giỏ Hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ngăn kéo Giỏ Hàng (Cart Drawer) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden overflow-hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm transition-opacity"></div>
+        
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full">
+                <!-- Header Giỏ hàng -->
+                <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Giỏ Hàng (<span id="drawer-cart-count">0</span>)
+                    </h2>
+                    <button onclick="toggleCart()" class="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Danh sách sản phẩm trong giỏ -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- Footer Giỏ hàng & Thanh toán -->
+                <div id="cart-footer" class="border-t border-gray-100 p-6 bg-gray-50 hidden">
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>Tạm tính</span>
+                            <span id="cart-subtotal">0đ</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>Phí vận chuyển</span>
+                            <span id="cart-shipping">Miễn phí</span>
+                        </div>
+                        <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+                            <span>Tổng cộng</span>
+                            <span id="cart-total" class="text-accent-500">0đ</span>
+                        </div>
+                    </div>
+                    <button onclick="openCheckoutModal()" class="w-full py-3.5 px-6 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-all shadow-md">
+                        Tiến Hành Đặt Hàng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thanh Toán (Checkout) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm"></div>
+            <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl z-10">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900">Thông Tin Giao Hàng</h3>
+                    <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full text-gray-400 hover:bg-gray-100">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <form onsubmit="processOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Họ và tên</label>
+                        <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Số điện thoại</label>
+                        <input type="tel" required placeholder="0901 234 567" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Địa chỉ nhận hàng</label>
+                        <textarea required rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Phương thức thanh toán</label>
+                        <select class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-gray-900 bg-white">
+                            <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+                            <option value="bank">Chuyển khoản ngân hàng / QR Code</option>
+                        </select>
+                    </div>
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-all shadow-lg">
+                            Xác Nhận Đặt Hàng
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Xử Lý Logic -->
+    <script>
+        // Dữ liệu sản phẩm mẫu
+        const products = [
+            {
+                id: 1,
+                name: "Áo Thun Cotton Oversize Essential",
+                category: "nam",
+                categoryName: "Thời trang Nam",
+                price: 320000,
+                originalPrice: 400000,
+                badge: "Bán chạy",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L", "XL"],
+                description: "Chất liệu 100% Cotton định lượng 250gsm dày dặn, thoáng mát, form rộng hiện đại phù hợp mặc hàng ngày."
+            },
+            {
+                id: 2,
+                name: "Áo Sơ Mi Linen Cổ Trụ Thanh Lịch",
+                category: "nam",
+                categoryName: "Thời trang Nam",
+                price: 490000,
+                originalPrice: null,
+                badge: "Mới",
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+                sizes: ["M", "L", "XL"],
+                description: "Vải Linen tự nhiên mềm mại, thấm hút mồ hôi cực tốt. Thiết kế cổ trụ tối giản mang lại vẻ ngoài phóng khoáng."
+            },
+            {
+                id: 3,
+                name: "Váy Midi Lụa Dáng Suông Cao Cấp",
+                category: "nu",
+                categoryName: "Thời trang Nữ",
+                price: 650000,
+                originalPrice: 790000,
+                badge: "Giảm giá",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L"],
+                description: "Thiết kế tôn dáng nhẹ nhàng với chất liệu lụa satin mềm rũ, phù hợp cho cả đi làm và dự tiệc tối."
+            },
+            {
+                id: 4,
+                name: "Áo Blazer Nữ Phom Rộng Hàn Quốc",
+                category: "nu",
+                categoryName: "Thời trang Nữ",
+                price: 890000,
+                originalPrice: null,
+                badge: "Hot",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
+                sizes: ["S", "M", "L"],
+                description: "Áo khoác Blazer hai lớp đứng form, đường may tỉ mỉ, dễ dàng phối cùng quần tây hoặc chân váy."
+            },
+            {
+                id: 5,
+                name: "Quần Jeans Ống Đứng Vintage Wash",
+                category: "nam",
+                categoryName: "Thời trang Nam",
+                price: 550000,
+                originalPrice: null,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",
+                sizes: ["29", "30", "31", "32"],
+                description: "Chất denim 13oz bền bỉ, hiệu ứng wash màu cổ điển, ống đứng vừa vặn giúp tôn chiều cao."
+            },
+            {
+                id: 6,
+                name: "Áo Len Cardigan Dệt Kim Mỏng",
+                category: "nu",
+                categoryName: "Thời trang Nữ",
+                price: 420000,
+                originalPrice: 500000,
+                badge: "Giảm giá",
+                image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80",
+                sizes: ["FreeSize"],
+                description: "Len dệt kim mềm mịn không gây ngứa, màu sắc trung tính dễ phối đồ cho tiết trời se lạnh."
+            },
+            {
+                id: 7,
+                name: "Túi Tote Vải Canvas Hữu Cơ",
+                category: "phukien",
+                categoryName: "Phụ kiện",
+                price: 180000,
+                originalPrice: null,
+                badge: "Eco",
+                image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+                sizes: ["OneSize"],
+                description: "Túi vải canvas dày dặn có ngăn phụ bên trong và khóa kéo chắc chắn, đựng vừa laptop 15 inch."
+            },
+            {
+                id: 8,
+                name: "Mũ Lưỡi Trai Kaki Thêu Chữ Nổi",
+                category: "phukien",
+                categoryName: "Phụ kiện",
+                price: 210000,
+                originalPrice: 250000,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80",
+                sizes: ["OneSize"],
+                description: "Chất liệu kaki cotton thoáng khí, khóa kim loại điều chỉnh kích thước linh hoạt phía sau."
+            }
+        ];
+
+        // Trạng thái ứng dụng
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cart = [];
+        let selectedModalProduct = null;
+        let selectedModalSize = null;
+
+        // Định dạng tiền tệ VNĐ
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + 'đ';
+        }
+
+        // Khởi tạo ứng dụng
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            updateCartUI();
+
+            // Lắng nghe sự kiện tìm kiếm
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderProducts();
+            });
+
+            document.getElementById('mobile-search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderProducts();
+            });
+
+            // Toggle Mobile Menu & Cart
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            document.getElementById('cart-btn').addEventListener('click', toggleCart);
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // Lọc danh mục
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Cập nhật trạng thái nút active
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.add('bg-gray-900', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.remove('bg-gray-900', 'text-white');
+                }
+            });
+
+            renderProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            filterCategory('all');
+        }
+
+        // Render danh sách sản phẩm
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.categoryName.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <div class="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Ảnh & Badge -->
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                        <img src="${product.image}" 
+                             onerror="this.src='https://placehold.co/600x750/f1f5f9/64748b?text=AURA+FASHION'" 
+                             alt="${product.name}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-sm text-gray-900 shadow-sm">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+
+                        <!-- Nút thêm nhanh khi hover -->
+                        <div class="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <button onclick="event.stopPropagation(); openProductModal(${product.id})" class="w-full py-2.5 bg-gray-900/95 backdrop-blur-sm text-white text-xs font-semibold rounded-xl hover:bg-gray-900 shadow-lg flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                                Chọn Size / Xem Nhanh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin thẻ -->
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs text-gray-400">${product.categoryName}</span>
+                            <h3 onclick="openProductModal(${product.id})" class="font-semibold text-gray-900 text-sm sm:text-base mt-0.5 line-clamp-1 cursor-pointer hover:text-accent-500 transition-colors">
+                                ${product.name}
+                            </h3>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div class="flex items-baseline gap-2">
+                                <span class="font-bold text-gray-900">${formatCurrency(product.price)}</span>
+                                ${product.originalPrice ? `<span class="text-xs text-gray-400 line-through">${formatCurrency(product.originalPrice)}</span>` : ''}
+                            </div>
+                            <button onclick="quickAdd(${product.id})" title="Thêm nhanh vào giỏ" class="p-2 rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-900 hover:text-white transition-colors">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Mở Modal Chi tiết sản phẩm
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            selectedModalProduct = product;
+            selectedModalSize = product.sizes[0]; // Mặc định chọn size đầu tiên
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-category').textContent = product.categoryName;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatCurrency(product.price);
+            document.getElementById('modal-desc').textContent = product.description;
+
+            renderModalSizes();
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(selectedModalProduct, selectedModalSize);
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function renderModalSizes() {
+            const container = document.getElementById('modal-sizes');
+            container.innerHTML = selectedModalProduct.sizes.map(size => `
+                <button onclick="selectSize('${size}')" class="px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
+                    selectedModalSize === size 
+                    ? 'border-gray-900 bg-gray-900 text-white' 
+                    : 'border-gray-200 text-gray-700 hover:border-gray-400'
+                }">
+                    ${size}
+                </button>
+            `).join('');
+        }
+
+        function selectSize(size) {
+            selectedModalSize = size;
+            renderModalSizes();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // Thêm nhanh từ thẻ sản phẩm (mặc định size đầu tiên)
+        function quickAdd(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                addToCart(product, product.sizes[0]);
+            }
+        }
+
+        // Logic Giỏ Hàng
+        function addToCart(product, size) {
+            const existingIndex = cart.findIndex(item => item.id === product.id && item.size === size);
+            
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Đã thêm "${product.name}" (Size ${size}) vào giỏ!`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Cập nhật badge trên header và drawer
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('drawer-cart-count').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-gray-900 font-medium">Giỏ hàng của bạn đang trống</p>
+                        <p class="text-sm text-gray-500 mt-1">Hãy khám phá thêm các sản phẩm tuyệt vời nhé!</p>
+                        <button onclick="toggleCart()" class="mt-6 px-6 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-800">
+                            Tiếp tục mua sắm
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-4 p-3 rounded-2xl bg-gray-50 border border-gray-100">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl bg-white">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="text-sm font-semibold text-gray-900 line-clamp-1">${item.name}</h4>
+                                    <button onclick="removeItem(${idx})" class="text-gray-400 hover:text-accent-500">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <span class="inline-block text-xs text-gray-500 bg-white px-2 py-0.5 rounded-md border border-gray-200 mt-1">Size: ${item.size}</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-sm font-bold text-gray-900">${formatCurrency(item.price * item.quantity)}</span>
+                                <div class="flex items-center bg-white rounded-lg border border-gray-200">
+                                    <button onclick="updateQuantity(${idx}, -1)" class="px-2.5 py-1 text-gray-600 hover:text-gray-900">-</button>
+                                    <span class="px-2 text-xs font-semibold">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${idx}, 1)" class="px-2.5 py-1 text-gray-600 hover:text-gray-900">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Tính phí ship (Miễn phí cho đơn >= 500k)
+                const shipping = subtotal >= 500000 ? 0 : 30000;
+                document.getElementById('cart-subtotal').textContent = formatCurrency(subtotal);
+                document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Miễn phí' : formatCurrency(shipping);
+                document.getElementById('cart-total').textContent = formatCurrency(subtotal + shipping);
+            }
+
+            lucide.createIcons();
+        }
+
+        // Thanh toán
+        function openCheckoutModal() {
+            toggleCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            showToast("Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại AURA.", "success");
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Đăng ký nhận tin thành công! Mã giảm giá: AURA10", "success");
+        }
+
+        // Hệ thống thông báo Toast
+        function showToast(message, type = "default") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === "success" ? "bg-emerald-600" : "bg-gray-900";
+            
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Hiệu ứng hiện ra
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            // Tự động ẩn sau 3 giây
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

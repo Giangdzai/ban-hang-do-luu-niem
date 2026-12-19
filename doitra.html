@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính Sách Đổi Trả 30 Ngày - AURA FASHION</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            500: '#e11d48',
+                            600: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-gray-900 selection:text-white">
+
+    <!-- Thông báo Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Thanh điều hướng (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter text-gray-900 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-gray-900 text-white rounded-lg flex items-center justify-center text-lg">A</span>
+                        AURA
+                    </a>
+                    <span class="hidden sm:inline-block text-gray-300">|</span>
+                    <span class="hidden sm:inline-block text-sm font-medium text-gray-500">Chính sách khách hàng</span>
+                </div>
+
+                <!-- Điều hướng nhanh -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#highlights" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Cam Kết</a>
+                    <a href="#conditions" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Điều Kiện Đổi Trả</a>
+                    <a href="#process" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Quy Trình 4 Bước</a>
+                    <a href="#request-form" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Đăng Ký Đổi Trả</a>
+                </nav>
+
+                <!-- Nút quay lại cửa hàng -->
+                <div class="flex items-center gap-2">
+                    <a href="size-guide.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gray-200 text-gray-700 text-xs font-semibold hover:bg-gray-100 transition-all">
+                        <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+                        <span>Bảng Size</span>
+                    </a>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 text-white text-xs sm:text-sm font-semibold hover:bg-gray-800 transition-all shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Cửa hàng</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Tiêu đề Trang -->
+    <section class="bg-white border-b border-gray-100 py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold uppercase tracking-wider">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                An Tâm Mua Sắm Tại AURA
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
+                Chính Sách Đổi Trả & Hoàn Tiền
+            </h1>
+            <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                AURA hỗ trợ đổi size, đổi mẫu hoặc hoàn tiền linh hoạt trong vòng <strong>30 ngày</strong> kể từ khi nhận hàng với quy trình thu hồi tận nhà nhanh chóng.
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- PHẦN 1: 3 ĐIỂM NỔI BẬT TRONG CHÍNH SÁCH -->
+        <section id="highlights" class="scroll-mt-24 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-gray-900 text-white flex items-center justify-center">
+                    <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Thời Hạn Lên Đến 30 Ngày</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Bạn có trọn vẹn 30 ngày kể từ ngày đơn hàng giao thành công để thử đồ và yêu cầu đổi size, đổi màu hoặc đổi sang sản phẩm khác.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-accent-500 text-white flex items-center justify-center">
+                    <i data-lucide="truck" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Đổi Hàng 2 Chiều Tận Nhà</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Không cần ra bưu cục. Bưu tá sẽ mang sản phẩm mới đến tận cửa nhà bạn và thu hồi sản phẩm cũ cùng lúc. Miễn phí 100% nếu lỗi từ AURA.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center">
+                    <i data-lucide="wallet" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Hoàn Tiền Minh Bạch 24H</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Hoàn tiền 100% giá trị sản phẩm qua chuyển khoản ngân hàng hoặc ví điện tử trong vòng 24 giờ làm việc sau khi kho xác nhận hàng hoàn.
+                </p>
+            </div>
+        </section>
+
+        <!-- PHẦN 2: ĐIỀU KIỆN ÁP DỤNG & TỪ CHỐI -->
+        <section id="conditions" class="scroll-mt-24 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Điều Kiện Áp Dụng Đổi Trả</h2>
+                <p class="text-sm text-gray-500 mt-1">Vui lòng kiểm tra tình trạng sản phẩm trước khi gửi yêu cầu để được xử lý nhanh nhất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Cột Chấp nhận -->
+                <div class="bg-white rounded-3xl border border-emerald-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-gray-100">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">Sản Phẩm Đủ Điều Kiện</h3>
+                            <p class="text-xs text-emerald-600 font-medium">Được hỗ trợ đổi size, đổi mẫu hoặc hoàn tiền</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                            <span>Sản phẩm còn nguyên tem mác, thẻ bài (tag) của AURA và chưa bị cắt rời.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                            <span>Sản phẩm chưa qua giặt ủi, chưa sử dụng, không bám bẩn, không có mùi lạ (nước hoa, mỹ phẩm, khói thuốc...).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                            <span>Sản phẩm bị lỗi kỹ thuật từ nhà sản xuất (đứt chỉ, loang màu, hỏng khóa kéo, giao nhầm mẫu/size).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-1"></i>
+                            <span>Còn đầy đủ phụ kiện đi kèm (nút dự phòng, đai thắt lưng, túi zip hoặc hộp đựng nguyên vẹn).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột Không chấp nhận -->
+                <div class="bg-white rounded-3xl border border-rose-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-gray-100">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">Trường Hợp Không Áp Dụng</h3>
+                            <p class="text-xs text-rose-600 font-medium">AURA xin phép từ chối đổi trả với các mục sau</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+                            <span>Quá thời hạn <strong>30 ngày</strong> kể từ ngày khách hàng nhận được đơn hàng.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+                            <span>Sản phẩm thuộc danh mục đồ lót, tất/vớ, phụ kiện khuyên tai vì lý do vệ sinh cá nhân.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+                            <span>Sản phẩm hư hỏng do bảo quản hoặc giặt sai hướng dẫn trên nhãn mác (giặt nước nóng, dùng chất tẩy mạnh).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+                            <span>Sản phẩm nằm trong chương trình thanh lý xả kho cuối mùa (Final Sale giảm trên 50%) trừ trường hợp lỗi sản xuất.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bảng chi phí vận chuyển đổi trả -->
+            <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                    <h3 class="font-bold text-gray-900 text-sm sm:text-base">Biểu Phí Vận Chuyển Khi Đổi / Trả Hàng</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-500 bg-gray-50/50">
+                                <th class="py-3.5 px-6">Lý do đổi trả</th>
+                                <th class="py-3.5 px-6">Phí vận chuyển 2 chiều</th>
+                                <th class="py-3.5 px-6">Ghi chú xử lý</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Lỗi sản xuất hoặc giao sai mẫu/size</td>
+                                <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs">Miễn phí 100%</span></td>
+                                <td class="py-4 px-6 text-gray-600">AURA chịu toàn bộ phí thu hồi và gửi lại hàng mới.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Đổi size hoặc đổi màu theo nhu cầu</td>
+                                <td class="py-4 px-6 text-gray-700 font-semibold">Đồng giá 25.000đ</td>
+                                <td class="py-4 px-6 text-gray-600">Hỗ trợ giao mới & thu hồi tận nhà trong 1 lần giao.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Trả hàng hoàn tiền (không phải lỗi NSX)</td>
+                                <td class="py-4 px-6 text-gray-700 font-semibold">30.000đ (trừ vào tiền hoàn)</td>
+                                <td class="py-4 px-6 text-gray-600">Hoàn 100% giá trị sản phẩm sau khi trừ phí ship thu hồi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 3: QUY TRÌNH ĐỔI TRẢ 4 BƯỚC -->
+        <section id="process" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Quy Trình Đổi Trả Đơn Giản</h2>
+                <p class="text-sm text-gray-500 mt-1">Chỉ mất 1 phút đăng ký online, mọi khâu vận chuyển đã có AURA lo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 relative">
+                    <span class="w-8 h-8 rounded-xl bg-gray-900 text-white text-sm font-bold flex items-center justify-center mb-4">1</span>
+                    <h3 class="font-bold text-gray-900 mb-2">Gửi Yêu Cầu Online</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Điền mã đơn hàng và nhu cầu đổi/trả vào biểu mẫu bên dưới hoặc nhắn tin qua Fanpage AURA.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 relative">
+                    <span class="w-8 h-8 rounded-xl bg-gray-900 text-white text-sm font-bold flex items-center justify-center mb-4">2</span>
+                    <h3 class="font-bold text-gray-900 mb-2">Xác Nhận Trong 2 Giờ</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Bộ phận CSKH liên hệ xác nhận tình trạng hàng hóa và tạo vận đơn thu hồi tự động.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 relative">
+                    <span class="w-8 h-8 rounded-xl bg-gray-900 text-white text-sm font-bold flex items-center justify-center mb-4">3</span>
+                    <h3 class="font-bold text-gray-900 mb-2">Đổi Hàng Tận Cửa</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Đóng gói sản phẩm nguyên tem mác. Shipper đến tận nhà giao sản phẩm mới và nhận lại hàng cũ.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 relative">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white text-sm font-bold flex items-center justify-center mb-4">4</span>
+                    <h3 class="font-bold text-gray-900 mb-2">Hoàn Tất / Hoàn Tiền</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Nếu bạn chọn trả hàng hoàn tiền, tiền sẽ được chuyển về tài khoản của bạn trong vòng 24h.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 4: BIỂU MẪU ĐĂNG KÝ ĐỔI TRẢ TRỰC TUYẾN -->
+        <section id="request-form" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Cột thông tin hỗ trợ -->
+                <div class="lg:col-span-5 bg-gray-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wider uppercase">
+                            Cổng Hỗ Trợ 24/7
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
+                            Đăng Ký Yêu Cầu Đổi / Trả Hàng Nhanh
+                        </h2>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Nhập thông tin đơn hàng của bạn, chuyên viên chăm sóc khách hàng của AURA sẽ gọi điện xác nhận và điều phối bưu tá ngay trong ngày.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-6 border-t border-white/10 text-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Hotline hỗ trợ miễn phí</p>
+                                <p class="font-semibold">1900 6868 (8:00 - 22:00)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Kho tiếp nhận đổi trả</p>
+                                <p class="font-semibold">Số 128 Nguyễn Trãi, Thanh Xuân, Hà Nội</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Form nhập liệu -->
+                <div class="lg:col-span-7 p-6 sm:p-10">
+                    <form id="return-request-form" onsubmit="submitReturnRequest(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Mã đơn hàng *</label>
+                                <input type="text" required placeholder="VD: #AURA8892" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Số điện thoại đặt hàng *</label>
+                                <input type="tel" required placeholder="VD: 0912 345 678" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Hình thức yêu cầu *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="selectReturnType('exchange-size')" data-type="exchange-size" class="return-type-btn py-2.5 px-3 rounded-xl border-2 border-gray-900 bg-gray-100 text-xs font-semibold text-gray-900 transition-all">
+                                    Đổi Size / Màu
+                                </button>
+                                <button type="button" onclick="selectReturnType('exchange-product')" data-type="exchange-product" class="return-type-btn py-2.5 px-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                                    Đổi Sản Phẩm Khác
+                                </button>
+                                <button type="button" onclick="selectReturnType('refund')" data-type="refund" class="return-type-btn py-2.5 px-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                                    Trả Hàng Hoàn Tiền
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Chi tiết sản phẩm & Lý do *</label>
+                            <textarea required rows="3" placeholder="Ghi rõ tên sản phẩm, size muốn đổi sang hoặc mô tả tình trạng lỗi (nếu có)..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Gửi Yêu Cầu Đổi Trả
+                        </button>
+                    </form>
+
+                    <!-- Trạng thái gửi thành công -->
+                    <div id="form-success-box" class="hidden py-10 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle" class="w-9 h-9"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Đã Tiếp Nhận Yêu Cầu!</h3>
+                        <p class="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+                            Mã phiếu hỗ trợ của bạn là <span id="ticket-code" class="font-bold text-gray-900">#RT-2026</span>. Chuyên viên AURA sẽ liên hệ qua số điện thoại trong vòng 2 giờ làm việc.
+                        </p>
+                        <button onclick="resetReturnForm()" class="px-6 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold hover:bg-gray-800 transition-all">
+                            Tạo yêu cầu khác
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2 font-bold text-gray-900 text-base">
+                <span class="w-6 h-6 bg-gray-900 text-white rounded-md flex items-center justify-center text-xs">A</span>
+                AURA FASHION
+            </div>
+            <p>&copy; 2026 AURA FASHION. Bảo lưu mọi quyền.</p>
+            <div class="flex items-center gap-4">
+                <a href="size-guide.html" class="text-gray-600 hover:text-gray-900">Hướng dẫn chọn size</a>
+                <a href="index.html" class="text-gray-900 font-medium hover:underline">Trang chủ &rarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Xử Lý Tương Tác -->
+    <script>
+        let selectedReturnType = 'exchange-size';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        function selectReturnType(type) {
+            selectedReturnType = type;
+            document.querySelectorAll('.return-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = "return-type-btn py-2.5 px-3 rounded-xl border-2 border-gray-900 bg-gray-100 text-xs font-semibold text-gray-900 transition-all";
+                } else {
+                    btn.className = "return-type-btn py-2.5 px-3 rounded-xl border border-gray-200 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-all";
+                }
+            });
+        }
+
+        function submitReturnRequest(e) {
+            e.preventDefault();
+            const randomTicket = '#RT-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('ticket-code').textContent = randomTicket;
+
+            document.getElementById('return-request-form').classList.add('hidden');
+            document.getElementById('form-success-box').classList.remove('hidden');
+            lucide.createIcons();
+
+            showToast("Gửi yêu cầu đổi trả thành công!");
+        }
+
+        function resetReturnForm() {
+            document.getElementById('return-request-form').reset();
+            document.getElementById('form-success-box').classList.add('hidden');
+            document.getElementById('return-request-form').classList.remove('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0";
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính Sách Bảo Mật Thông Tin - AURA FASHION</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            500: '#e11d48',
+                            600: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-gray-900 selection:text-white">
+
+    <!-- Thông báo Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Thanh điều hướng (Header) -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter text-gray-900 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-gray-900 text-white rounded-lg flex items-center justify-center text-lg">A</span>
+                        AURA
+                    </a>
+                    <span class="hidden sm:inline-block text-gray-300">|</span>
+                    <span class="hidden sm:inline-block text-sm font-medium text-gray-500">Bảo mật & Quyền riêng tư</span>
+                </div>
+
+                <!-- Điều hướng nhanh -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#data-collection" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Thu Thập Dữ Liệu</a>
+                    <a href="#security-standards" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Chuẩn Bảo Mật</a>
+                    <a href="#cookie-settings" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Cài Đặt Cookie</a>
+                    <a href="#privacy-rights" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Quyền Khách Hàng</a>
+                </nav>
+
+                <!-- Nút điều hướng trang khác -->
+                <div class="flex items-center gap-2">
+                    <a href="return-policy.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-gray-200 text-gray-700 text-xs font-semibold hover:bg-gray-100 transition-all">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Đổi Trả</span>
+                    </a>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900 text-white text-xs sm:text-sm font-semibold hover:bg-gray-800 transition-all shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Cửa hàng</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Tiêu đề Trang -->
+    <section class="bg-white border-b border-gray-100 py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold uppercase tracking-wider">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                Cập Nhật Lần Cuối: 12/2026
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
+                Chính Sách Bảo Mật Thông Tin
+            </h1>
+            <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                AURA FASHION tôn trọng và cam kết bảo vệ tuyệt đối dữ liệu cá nhân của bạn theo Nghị định 13/2023/NĐ-CP về Bảo vệ dữ liệu cá nhân.
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- PHẦN 1: 3 NGUYÊN TẮC BẢO MẬT CỐT LÕI -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-gray-900 text-white flex items-center justify-center">
+                    <i data-lucide="shield" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Mã Hóa Chuẩn SSL 256-Bit</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Toàn bộ dữ liệu truyền tải giữa trình duyệt của bạn và hệ thống máy chủ AURA đều được mã hóa đầu cuối, ngăn chặn mọi hành vi đánh cắp thông tin.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-accent-500 text-white flex items-center justify-center">
+                    <i data-lucide="eye-off" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Không Chia Sẻ Trái Phép</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    AURA cam kết không bán, cho thuê hay trao đổi thông tin khách hàng cho bất kỳ bên thứ ba nào phục vụ mục đích quảng cáo thương mại.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-7 shadow-sm space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center">
+                    <i data-lucide="sliders" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">Toàn Quyền Kiểm Soát</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Bạn có toàn quyền xem, chỉnh sửa, tải xuống hoặc yêu cầu xóa vĩnh viễn dữ liệu cá nhân khỏi hệ thống của chúng tôi bất cứ lúc nào.
+                </p>
+            </div>
+        </section>
+
+        <!-- PHẦN 2: MỤC ĐÍCH THU THẬP & PHẠM VI SỬ DỤNG DỮ LIỆU -->
+        <section id="data-collection" class="scroll-mt-24 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Thông Tin Chúng Tôi Thu Thập</h2>
+                <p class="text-sm text-gray-500 mt-1">AURA chỉ thu thập những thông tin tối thiểu cần thiết để hoàn tất đơn hàng và nâng cao trải nghiệm của bạn.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">1. Thông Tin Giao Nhận Đơn Hàng</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Bao gồm họ tên, số điện thoại, địa chỉ giao hàng và email. Dữ liệu này được dùng để xác nhận đơn, cập nhật trạng thái vận chuyển và hỗ trợ đổi size tận nhà.
+                    </p>
+                    <div class="pt-2 border-t border-gray-100 text-xs text-gray-500 flex items-center gap-2">
+                        <i data-lucide="share-2" class="w-4 h-4 text-gray-400"></i>
+                        <span>Chỉ chia sẻ với đối tác vận chuyển (GHN, GHTK, Viettel Post) để giao hàng.</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">2. Dữ Liệu Thanh Toán</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        AURA <strong>không lưu trữ</strong> số thẻ tín dụng, mã CVV hay mật khẩu ngân hàng của bạn. Mọi giao dịch trực tuyến được xử lý trực tiếp qua cổng thanh toán đạt chuẩn bảo mật quốc tế PCI-DSS.
+                    </p>
+                    <div class="pt-2 border-t border-gray-100 text-xs text-emerald-600 font-medium flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Bảo vệ đa lớp qua xác thực OTP ngân hàng & ví điện tử.</span>
+                    </div>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                            <i data-lucide="ruler" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">3. Thông Số Kích Cỡ (Tùy Chọn)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Khi bạn sử dụng công cụ gợi ý size (chiều cao, cân nặng, phom dáng yêu thích), thông tin này chỉ được lưu tạm thời trên trình duyệt để giúp bạn chọn nhanh kích cỡ ở các lần mua tiếp theo.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 text-lg">4. Bản Tin Ưu Đãi & CSKH</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Chỉ khi bạn chủ động đăng ký nhận bản tin, AURA mới gửi email thông báo bộ sưu tập mới hoặc mã giảm giá sinh nhật. Bạn có thể hủy đăng ký chỉ với 1 cú nhấp chuột ở cuối mỗi email.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 3: BẢNG THỜI GIAN LƯU TRỮ & CHUẨN BẢO MẬT -->
+        <section id="security-standards" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+                <div class="px-6 py-5 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-base sm:text-lg">Thời Gian Lưu Trữ & Biện Pháp Bảo Vệ</h3>
+                        <p class="text-xs text-gray-500 mt-0.5">Minh bạch vòng đời dữ liệu của khách hàng trên hệ thống AURA</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold self-start">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Tuân thủ ISO/IEC 27001
+                    </span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-xs font-semibold uppercase text-gray-500 bg-gray-50/50">
+                                <th class="py-3.5 px-6">Loại dữ liệu</th>
+                                <th class="py-3.5 px-6">Thời gian lưu trữ</th>
+                                <th class="py-3.5 px-6">Cơ chế bảo vệ áp dụng</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Hồ sơ tài khoản thành viên</td>
+                                <td class="py-4 px-6 text-gray-600">Cho đến khi khách hàng yêu cầu xóa tài khoản</td>
+                                <td class="py-4 px-6 text-gray-600">Mã hóa mật khẩu Bcrypt, xác thực 2 lớp (2FA)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Lịch sử đơn hàng & Hóa đơn</td>
+                                <td class="py-4 px-6 text-gray-600">5 năm (theo quy định Luật Kế toán)</td>
+                                <td class="py-4 px-6 text-gray-600">Phân quyền truy cập nội bộ nghiêm ngặt, lưu trữ đám mây riêng tư</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium text-gray-900">Lịch sử trao đổi CSKH / Đổi trả</td>
+                                <td class="py-4 px-6 text-gray-600">12 tháng kể từ ngày đóng phiếu hỗ trợ</td>
+                                <td class="py-4 px-6 text-gray-600">Ẩn danh hóa số điện thoại đối với nhân viên vận hành</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 4: QUẢN LÝ TÙY CHỌN COOKIE TƯƠNG TÁC -->
+        <section id="cookie-settings" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl border border-gray-200 p-6 sm:p-10 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
+                            <i data-lucide="cookie" class="w-6 h-6 text-accent-500"></i>
+                            Quản Lý Tùy Chọn Cookie
+                        </h2>
+                        <p class="text-sm text-gray-500 mt-1">Tùy chỉnh cách AURA sử dụng cookie để cá nhân hóa trải nghiệm duyệt web của bạn.</p>
+                    </div>
+                    <button onclick="saveCookiePreferences()" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-semibold hover:bg-gray-800 transition-all shadow-sm self-start sm:self-auto">
+                        Lưu Cài Đặt Cookie
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Cookie bắt buộc -->
+                    <div class="flex items-center justify-between p-4 rounded-2xl bg-gray-50 border border-gray-100">
+                        <div class="pr-4">
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-sm text-gray-900">Cookie Thiết Yếu (Bắt buộc)</h4>
+                                <span class="px-2 py-0.5 rounded-md bg-gray-200 text-gray-700 text-[10px] font-semibold uppercase">Luôn bật</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Giúp duy trì sản phẩm trong giỏ hàng, phiên đăng nhập và bảo mật thanh toán.</p>
+                        </div>
+                        <input type="checkbox" checked disabled class="w-5 h-5 accent-gray-900 rounded cursor-not-allowed opacity-60">
+                    </div>
+
+                    <!-- Cookie gợi ý size & phân tích -->
+                    <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-gray-200">
+                        <div class="pr-4">
+                            <h4 class="font-bold text-sm text-gray-900">Cookie Ghi Nhớ Kích Cỡ & Trải Nghiệm</h4>
+                            <p class="text-xs text-gray-500 mt-1">Ghi nhớ bảng size bạn đã chọn và sản phẩm đã xem gần đây để đề xuất chính xác hơn.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="cookie-analytics" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gray-900"></div>
+                        </label>
+                    </div>
+
+                    <!-- Cookie ưu đãi cá nhân hóa -->
+                    <div class="flex items-center justify-between p-4 rounded-2xl bg-white border border-gray-200">
+                        <div class="pr-4">
+                            <h4 class="font-bold text-sm text-gray-900">Cookie Ưu Đãi & Bộ Sưu Tập Mới</h4>
+                            <p class="text-xs text-gray-500 mt-1">Hiển thị các chương trình khuyến mãi phù hợp với gu thời trang Nam/Nữ bạn quan tâm.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="cookie-marketing" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gray-900"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 5: CỔNG TIẾP NHẬN YÊU CẦU QUYỀN RIÊNG TƯ -->
+        <section id="privacy-rights" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Cột thông tin liên hệ DPO -->
+                <div class="lg:col-span-5 bg-gray-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-xs font-semibold tracking-wider uppercase">
+                            Bộ Phận Bảo Vệ Dữ Liệu
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold leading-tight">
+                            Thực Hiện Quyền Dữ Liệu Cá Nhân
+                        </h2>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            Bạn có thể gửi yêu cầu trích xuất bản sao dữ liệu, cập nhật thông tin hoặc xóa vĩnh viễn tài khoản. AURA sẽ phản hồi trong vòng 48 giờ làm việc.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-6 border-t border-white/10 text-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-blue-400">
+                                <i data-lucide="mail-check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Email chuyên trách bảo mật</p>
+                                <p class="font-semibold">privacy@aurafashion.vn</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-blue-400">
+                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Đơn vị chủ quản</p>
+                                <p class="font-semibold">Công ty TNHH Thời Trang AURA Việt Nam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Biểu mẫu yêu cầu -->
+                <div class="lg:col-span-7 p-6 sm:p-10">
+                    <form id="privacy-request-form" onsubmit="submitPrivacyRequest(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Họ và tên *</label>
+                                <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Email đã đăng ký *</label>
+                                <input type="email" required placeholder="email@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Loại yêu cầu quyền riêng tư *</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900 bg-white">
+                                <option value="export">Yêu cầu xuất bản sao dữ liệu cá nhân</option>
+                                <option value="update">Chỉnh sửa / Cập nhật thông tin hồ sơ</option>
+                                <option value="unsubscribe">Ngừng nhận thông báo tiếp thị</option>
+                                <option value="delete">Yêu cầu xóa vĩnh viễn dữ liệu & tài khoản</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Ghi chú bổ sung (Không bắt buộc)</label>
+                            <textarea rows="3" placeholder="Nhập thêm thông tin xác minh nếu cần..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-gray-900"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Gửi Yêu Cầu Bảo Mật
+                        </button>
+                    </form>
+
+                    <!-- Trạng thái gửi thành công -->
+                    <div id="privacy-success-box" class="hidden py-10 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle" class="w-9 h-9"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Yêu Cầu Đã Được Ghi Nhận</h3>
+                        <p class="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
+                            Mã hồ sơ xử lý của bạn là <span id="privacy-ticket-id" class="font-bold text-gray-900">#PRV-2026</span>. Bộ phận Bảo vệ Dữ liệu sẽ gửi email xác nhận danh tính và hoàn tất xử lý trong 48 giờ.
+                        </p>
+                        <button onclick="resetPrivacyForm()" class="px-6 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold hover:bg-gray-800 transition-all">
+                            Gửi yêu cầu khác
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2 font-bold text-gray-900 text-base">
+                <span class="w-6 h-6 bg-gray-900 text-white rounded-md flex items-center justify-center text-xs">A</span>
+                AURA FASHION
+            </div>
+            <p>&copy; 2026 AURA FASHION. Bảo lưu mọi quyền.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="size-guide.html" class="text-gray-600 hover:text-gray-900">Bảng Size</a>
+                <a href="return-policy.html" class="text-gray-600 hover:text-gray-900">Chính sách đổi trả</a>
+                <a href="index.html" class="text-gray-900 font-medium hover:underline">Trang chủ &rarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Xử Lý Tương Tác -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        function saveCookiePreferences() {
+            const analytics = document.getElementById('cookie-analytics').checked;
+            const marketing = document.getElementById('cookie-marketing').checked;
+            showToast(`Đã lưu cài đặt Cookie (Trải nghiệm: ${analytics ? 'Bật' : 'Tắt'}, Ưu đãi: ${marketing ? 'Bật' : 'Tắt'})`);
+        }
+
+        function submitPrivacyRequest(e) {
+            e.preventDefault();
+            const randomId = '#PRV-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('privacy-ticket-id').textContent = randomId;
+
+            document.getElementById('privacy-request-form').classList.add('hidden');
+            document.getElementById('privacy-success-box').classList.remove('hidden');
+            lucide.createIcons();
+
+            showToast("Đã gửi yêu cầu quyền riêng tư thành công!");
+        }
+
+        function resetPrivacyForm() {
+            document.getElementById('privacy-request-form').reset();
+            document.getElementById('privacy-success-box').classList.add('hidden');
+            document.getElementById('privacy-request-form').classList.remove('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-gray-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0";
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
